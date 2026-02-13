@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine For Nona</title>
+
+<style>
+body{
+margin:0;
+font-family:'Tahoma',sans-serif;
+background:linear-gradient(to bottom,#f8cdda,#f9e6ea);
+text-align:center;
+overflow-x:hidden;
+}
+
+header{
+background:linear-gradient(to right,#b24592,#f15f79);
+color:white;
+padding:15px;
+display:flex;
+justify-content:space-between;
+font-size:14px;
+}
+
+.container{
+background:white;
+width:90%;
+max-width:420px;
+margin:25px auto;
+padding:20px;
+border-radius:25px;
+box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+.hidden{display:none;}
+
+button{
+margin-top:15px;
+padding:12px 30px;
+border:none;
+border-radius:25px;
+background:#d81b60;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+input{
+width:85%;
+padding:12px;
+border-radius:20px;
+border:1px solid #ddd;
+text-align:center;
+}
+
+.flower{
+font-size:90px;
+cursor:pointer;
+animation:pulse 1.5s infinite;
+transition:0.5s;
+}
+
+.flower:active{
+transform:scale(1.5) rotate(20deg);
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.1);}
+100%{transform:scale(1);}
+}
+
+.slider img{
+width:100%;
+border-radius:20px;
+}
+
+.timer-box{
+background:#ffe3ec;
+padding:15px;
+border-radius:20px;
+margin-top:15px;
+}
+
+.countdown{
+display:flex;
+justify-content:space-between;
+margin-top:10px;
+}
+
+.countdown div{
+background:white;
+padding:10px;
+border-radius:15px;
+width:22%;
+}
+
+.message{
+text-align:right;
+line-height:1.9;
+font-size:14px;
+}
+
+.heart{
+position:fixed;
+bottom:-20px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+from{transform:translateY(0);}
+to{transform:translateY(-100vh);}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<span>💞 Valentine's Day</span>
+<span>Made with Love</span>
+</header>
+
+<!-- LOGIN -->
+<div class="container" id="loginBox">
+<h2>Welcome ❤️</h2>
+<p>ادخل الباسورد عشان تشوف المفاجأة 💌</p>
+<input type="password" id="password">
+<br>
+<button onclick="checkPassword()">Unlock 💕</button>
+</div>
+
+<!-- FLOWER -->
+<div class="container hidden" id="flowerBox">
+<p>دوس/ي على الوردة 🌸</p>
+<div class="flower" onclick="openContent()">🌸</div>
+</div>
+
+<!-- MAIN -->
+<div class="hidden" id="mainContent">
+
+<div class="container">
+<h2 style="color:#d81b60;">Welcome Nonaa ♥️</h2>
+</div>
+
+<!-- Slider -->
+<div class="container slider">
+<img id="slide" src="image1.jpg">
+</div>
+
+<!-- Love Timer -->
+<div class="container timer-box">
+<h3>⏳ Love Timer ❤️</h3>
+<p style="margin-top:-5px;font-size:14px;color:#b24592;">Since 2024 💞</p>
+<p id="loveTimer"></p>
+</div>
+
+<!-- Valentine Countdown -->
+<div class="container timer-box">
+<h3>🎉 Valentine's Countdown 🎉</h3>
+<div class="countdown">
+<div><span id="d"></span><br>Days</div>
+<div><span id="h"></span><br>Hours</div>
+<div><span id="m"></span><br>Minutes</div>
+<div><span id="s"></span><br>Seconds</div>
+</div>
+</div>
+
+<!-- Video -->
+<div class="container">
+<h3>🎶 بحلم بيك - رامي صبري</h3>
+<iframe width="100%" height="230"
+src="https://www.youtube.com/embed/T-mWGso-y5E?start=195"
+frameborder="0" allowfullscreen></iframe>
+</div>
+
+<!-- Message -->
+<div class="container message">
+<h3>💌 Love Letter 💌</h3>
+
+<p>
+بما أن النهارده عيد الحُب♥️🌍🖇️
+</p>
+
+<p>
+كل عيد وانتي عيدي كل عيد حُب وانتي حبيبتي  
+وبنتي وصحبتي وكل دنيتي وأغلي حاجه في حياتي  
+واللي عايش عشانك اصلا  
+وبتمني من ربنا يجمعنا ف بيت واحد في اسرع وقت  
+ويرزقنا ب كتكوت صغير من ريحتك 😂❤️  
+ومش يوم ده ال يخليني احبك انا بحبك كل يوم وف كل وقت  
+وكمان عايز اقولك انك الإنسانه الوحيده ال لمست قلبي  
+وحبيتها بجد وانك الوحيده ال فكرت اني انجح عشانك  
+وعشان افرحك واجبلك الدنيا بالفيهاا ومش هيكفي كمان  
+ولله في حقكك ...  
+وكمان رمضان فاضله كام يوم ف كل سنه وانتي طيبه يانونتي  
+وكل رمضان واحنا مع بعض❤️😀
+</p>
+
+<p>💗بحبك يا ست البنات</p>
+
+<b>— Saif 💖</b>
+</div>
+
+</div>
+
+<script>
+
+function checkPassword(){
+if(document.getElementById("password").value==="SN"){
+loginBox.classList.add("hidden");
+flowerBox.classList.remove("hidden");
+}else{alert("الباسورد غلط 😢");}
+}
+
+function openContent(){
+flowerBox.classList.add("hidden");
+mainContent.classList.remove("hidden");
+}
+
+// Slider
+let images=["image1.jpg","image2.jpg","image3.jpg"];
+let i=0;
+setInterval(()=>{i=(i+1)%images.length;document.getElementById("slide").src=images[i];},3000);
+
+// Love Timer from July 1 2024
+let startDate=new Date("July 1, 2024 00:00:00").getTime();
+setInterval(()=>{
+let now=new Date().getTime();
+let diff=now-startDate;
+let d=Math.floor(diff/(1000*60*60*24));
+let h=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+let m=Math.floor((diff%(1000*60*60))/(1000*60));
+let s=Math.floor((diff%(1000*60))/1000);
+document.getElementById("loveTimer").innerHTML=d+" Days "+h+" Hours "+m+" Minutes "+s+" Seconds";
+},1000);
+
+// Valentine Countdown
+let valentine=new Date("Feb 14, 2026 00:00:00").getTime();
+setInterval(()=>{
+let now=new Date().getTime();
+let diff=valentine-now;
+document.getElementById("d").innerHTML=Math.floor(diff/(1000*60*60*24));
+document.getElementById("h").innerHTML=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+document.getElementById("m").innerHTML=Math.floor((diff%(1000*60*60))/(1000*60));
+document.getElementById("s").innerHTML=Math.floor((diff%(1000*60))/1000);
+},1000);
+
+// Floating hearts
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="💖";
+heart.style.left=Math.random()*100+"%";
+heart.style.fontSize=Math.random()*20+15+"px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+},800);
+
+</script>
+
+</body>
+</html>
